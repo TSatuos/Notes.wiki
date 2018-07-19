@@ -18,13 +18,37 @@ Acquire::ftp::proxy "ftp:// myproxy.server.com:8080/";
 Acquire::https::proxy "https:// myproxy.server.com:8080/";
 ```
 * ※proxy サーバー名やポート番号は実際の物ではありません！
+
 [参考ページ](http://sc1.cc.kochi-u.ac.jp/~murakami/cgi-bin/FSW/fswiki.cgi?page=%28ubuntu%29+Lubuntu%A4%CEproxy%C0%DF%C4%EA)
 
 
 ## Japanese text garbling
 ### Lubuntu 18.04　＋　Jdownloader2
-　fonts-arphic-umingをインストール
-    
-1.2 日本語フォントを表示する設定
-    1.3 ブラウザの再起動
+  install fonts-arphic-uming
+```
+sudo apt install fonts-arphic-uming
+```
+  日本語フォントを表示する設定
+```
+mkdir ~/.config/fontconfig
+mkdir ~/.config/fontconfig/conf.d
+cp -p /etc/fonts/conf.d/64-arphic-uming.conf ~/.config/fontconfig/conf.d/
+sed -i 's|</fontconfig>||' ~/.config/fontconfig/conf.d/64-arphic-uming.conf
+PREPEND=`cat <<"EOS"
+\t<match target="pattern">
+\t\t<test qual="any" name="family">
+\t\t\t<string>AR PL UMing CN</string>
+\t\t</test>
+ 
+\t\t<edit name="family" mode="prepend" binding="strong">
+\t\t\t<string>Takao Pゴシック</string>
+\t\t</edit>
+\t\t</match>
+ 
+</fontconfig>
+EOS
+`
+echo -e "$PREPEND" >> ~/.config/fontconfig/conf.d/64-arphic-uming.conf
+```
+  restart Jdownloader2
 
